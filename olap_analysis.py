@@ -1,233 +1,86 @@
-
 # ============================================================
 # HEALTHCARE DATA ANALYSIS PROJECT
-# OLAP IMPLEMENTATION
-# ============================================================
-
-import pandas as pd
-import os
-
-# 1. Load the original healthcare dataset
-data_path = "data/healthcare_data.csv"
-
-df = pd.read_csv(data_path)
-
-# 2. Create outputs folder if it does not exist
-os.makedirs("outputs", exist_ok=True)
-
-# 3. Verify the dataset
-print("\n========================================")
-print("HEALTHCARE DATASET LOADED SUCCESSFULLY")
-print("========================================")
-
-print("\nDataset Preview:")
-print(df.head())
-
-print("\nDataset Dimensions:")
-print(df.shape)
-
-print("\nAvailable Columns:")
-print(df.columns.tolist())
-
-print("\nDataset loaded and ready for OLAP analysis!")
-
-# ============================================================
-# HEALTHCARE DATA ANALYSIS PROJECT
-# OLAP OPERATIONS
-# ============================================================
-
-import pandas as pd
-import os
-
-# 1. Create output folder
-os.makedirs("outputs", exist_ok=True)
-
-# 2. Load healthcare dataset
-df = pd.read_csv("data/healthcare_data.csv")
-
-print("\n========================================")
-print("HEALTHCARE OLAP ANALYSIS")
-print("========================================")
-
-print("\nOriginal Dataset Dimensions:")
-print(df.shape)
-
-
-# ============================================================
-# OPERATION 1: SLICE
-# Analyse healthcare data for one particular season
-# ============================================================
-
-print("\n========================================")
-print("1. SLICE OPERATION")
-print("========================================")
-
-season = "Dry Season"
-
-if season not in df["Season"].unique():
-    season = df["Season"].iloc[0]
-
-slice_df = df[df["Season"] == season]
-
-print(f"\nHealthcare Records for {season}:")
-print(slice_df)
-
-print("\nSlice Dataset Dimensions:")
-print(slice_df.shape)
-
-slice_df.to_csv(
-    "outputs/olap_slice.csv",
-    index=False
-)
-
-
-# ============================================================
-# OPERATION 2: DICE
-# Analyse selected clinics and ailments
-# ============================================================
-
-print("\n========================================")
-print("2. DICE OPERATION")
-print("========================================")
-
-clinics = sorted(df["Clinic"].unique())[:2]
-ailments = sorted(df["Ailment"].unique())[:2]
-
-dice_df = df[
-    (df["Clinic"].isin(clinics)) &
-    (df["Ailment"].isin(ailments))
-]
-
-print("\nSelected Clinics:")
-print(clinics)
-
-print("\nSelected Ailments:")
-print(ailments)
-
-print("\nDice Results:")
-print(dice_df)
-
-print("\nDice Dataset Dimensions:")
-print(dice_df.shape)
-
-dice_df.to_csv(
-    "outputs/olap_dice.csv",
-    index=False
-)
-
-
-# ============================================================
-# OPERATION 3: DRILL-DOWN
-# Examine monthly healthcare trends
-# ============================================================
-
-print("\n========================================")
-print("3. DRILL-DOWN OPERATION")
-print("========================================")
-
-monthly_analysis = df.groupby(
-    ["Month_Number", "Month"],
-    as_index=False
-).agg({
-    "Patient_Attendance": "sum",
-    "Medication_Demand": "sum",
-    "Medication_Supplied": "sum",
-    "Medication_Dispensed": "sum"
-}).sort_values("Month_Number")
-
-print("\nMonthly Healthcare Trends:")
-print(monthly_analysis)
-
-monthly_analysis.to_csv(
-    "outputs/olap_drilldown.csv",
-    index=False
-)
-
-
-# ============================================================
-# OPERATION 4: ROLL-UP
-# Summarise healthcare data by clinic and season
-# ============================================================
-
-print("\n========================================")
-print("4. ROLL-UP OPERATION")
-print("========================================")
-
-rollup_analysis = df.groupby(
-    ["Clinic", "Season"],
-    as_index=False
-).agg({
-    "Patient_Attendance": "sum",
-    "Medication_Demand": "sum",
-    "Medication_Supplied": "sum",
-    "Medication_Dispensed": "sum",
-    "Closing_Stock": "sum"
-})
-
-print("\nHealthcare Summary by Clinic and Season:")
-print(rollup_analysis)
-
-rollup_analysis.to_csv(
-    "outputs/olap_rollup.csv",
-    index=False
-)
-
-
-# ============================================================
-# SAVE OLAP RESULTS
-# ============================================================
-
-print("\n========================================")
-print("OLAP ANALYSIS COMPLETED SUCCESSFULLY")
-print("========================================")
-
-print("\nGenerated Files:")
-
-print("1. outputs/olap_slice.csv")
-print("2. outputs/olap_dice.csv")
-print("3. outputs/olap_drilldown.csv")
-print("4. outputs/olap_rollup.csv")
-
-print("\nAll OLAP operations completed successfully!")
-
-
-# ============================================================
 # OLAP ON THE PCA-REDUCED DATASET
-# PC1 = overall patient load (attendance, demand, supply, dispensing)
-# PC2 = surplus stock (closing stock)
 # ============================================================
+# The reduced dataset (outputs/reduced_healthcare_data.csv, written by
+# main.py) keeps the dimensions Clinic, Month, Season, Ailment and
+# Medication, and replaces the five measures with two components:
+#   PC1 = overall patient load (attendance, demand, supply, dispensing)
+#   PC2 = surplus stock (closing stock)
+# Every OLAP operation below runs on that reduced cube. The original
+# measures are used at the end only to put the seasonal findings in units
+# a pharmacist can act on.
+import os
 
-print("\n========================================")
-print("5. OLAP ON THE REDUCED (PCA) DATASET")
-print("========================================")
+import pandas as pd
+
+os.makedirs("outputs", exist_ok=True)
 
 reduced = pd.read_csv("outputs/reduced_healthcare_data.csv")
+original = pd.read_csv("data/healthcare_data.csv")
+measures = ["PC1", "PC2"]
 
-# Roll-up: average patient load and surplus by season and ailment
-pca_cube = reduced.pivot_table(
-    index="Ailment", columns="Season",
-    values=["PC1", "PC2"], aggfunc="mean"
-).round(2)
+print("========================================")
+print("OLAP ON THE REDUCED HEALTHCARE DATASET")
+print("========================================")
+print(f"Reduced cube: {reduced.shape[0]} cells, "
+      f"dimensions {['Clinic', 'Month', 'Season', 'Ailment', 'Medication']}, "
+      f"measures {measures}")
 
-print("\nAverage PC1 (patient load) and PC2 (surplus) by ailment and season:")
+# ------------------------------------------------------------
+# 1. SLICE: one season (Dry Season)
+# ------------------------------------------------------------
+slice_df = reduced[reduced["Season"] == "Dry Season"]
+slice_summary = slice_df.groupby("Ailment")[measures].mean().round(2)
+print("\n1. SLICE - Dry Season only, average component scores by ailment")
+print(f"   {len(slice_df)} of {len(reduced)} cells")
+print(slice_summary)
+slice_df.to_csv("outputs/olap_slice.csv", index=False)
+
+# ------------------------------------------------------------
+# 2. DICE: two clinics and two ailments
+# ------------------------------------------------------------
+dice_df = reduced[reduced["Clinic"].isin(["Central Clinic", "Embakasi Medical Centre"])
+                  & reduced["Ailment"].isin(["Malaria", "Diarrhoeal Disease"])]
+dice_summary = dice_df.pivot_table(index="Ailment", columns="Clinic",
+                                   values="PC1", aggfunc="mean").round(2)
+print("\n2. DICE - Central Clinic and Embakasi Medical Centre, "
+      "malaria and diarrhoeal disease")
+print(f"   {len(dice_df)} cells")
+print(dice_summary)
+dice_df.to_csv("outputs/olap_dice.csv", index=False)
+
+# ------------------------------------------------------------
+# 3. DRILL-DOWN: from season to month
+# ------------------------------------------------------------
+by_season = reduced.groupby("Season")[measures].mean().round(2)
+by_month = (reduced.groupby(["Month_Number", "Month", "Season"])[measures]
+            .mean().round(2).reset_index().sort_values("Month_Number"))
+print("\n3. DRILL-DOWN - season level, then month level")
+print(by_season)
+print(by_month.to_string(index=False))
+by_month.to_csv("outputs/olap_drilldown.csv", index=False)
+
+# ------------------------------------------------------------
+# 4. ROLL-UP: from clinic-month-ailment cells to ailment by season
+# ------------------------------------------------------------
+pca_cube = reduced.pivot_table(index="Ailment", columns="Season",
+                               values=measures, aggfunc="mean").round(2)
+print("\n4. ROLL-UP - average PC1 (patient load) and PC2 (surplus) "
+      "by ailment and season")
 print(pca_cube)
-
 pca_cube.to_csv("outputs/olap_pca_cube.csv")
 
+rollup_clinic = reduced.groupby(["Clinic", "Season"])[measures].mean().round(2)
+rollup_clinic.to_csv("outputs/olap_rollup.csv")
 
-# ============================================================
-# OPERATION 6: SUPPLY AGAINST SEASONAL DEMAND
-# Seasons have different lengths (Dry 2 months, Long Rains 3,
-# Cool 1), so compare averages per clinic per month, not totals.
-# ============================================================
-
-print("\n========================================")
-print("6. MEDICATION SUPPLY VS SEASONAL AILMENTS")
-print("========================================")
-
-df["Shortfall"] = df["Medication_Supplied"] < df["Medication_Demand"]
-
-seasonal = df.groupby(["Ailment", "Medication", "Season"]).agg(
+# ------------------------------------------------------------
+# 5. TREND: medication supply against seasonal ailments
+# Seasons have different lengths (Dry 2 months, Long Rains 3, Cool 1),
+# so compare averages per clinic per month, not totals.
+# ------------------------------------------------------------
+original["Shortfall"] = original["Medication_Supplied"] < original["Medication_Demand"]
+seasonal = original.groupby(["Ailment", "Medication", "Season"]).agg(
     Avg_Attendance=("Patient_Attendance", "mean"),
     Avg_Demand=("Medication_Demand", "mean"),
     Avg_Supplied=("Medication_Supplied", "mean"),
@@ -236,12 +89,12 @@ seasonal = df.groupby(["Ailment", "Medication", "Season"]).agg(
 ).reset_index()
 seasonal["Supply_Cover"] = (seasonal["Avg_Supplied"] / seasonal["Avg_Demand"]).round(2)
 seasonal = seasonal.round(1)
-
+print("\n5. MEDICATION SUPPLY AGAINST SEASONAL AILMENTS (per clinic per month)")
 print(seasonal.to_string(index=False))
 seasonal.to_csv("outputs/olap_seasonal_supply.csv", index=False)
 
-shortfall_by_season = df.groupby("Season")["Shortfall"].agg(["sum", "count"])
-shortfall_by_season["Share"] = (shortfall_by_season["sum"]
-                                / shortfall_by_season["count"]).round(2)
+shortfall = original.groupby("Season")["Shortfall"].agg(["sum", "count"])
+shortfall["Share"] = (shortfall["sum"] / shortfall["count"]).round(2)
 print("\nClinic-ailment months where supply was below demand:")
-print(shortfall_by_season)
+print(shortfall)
+print(f"Overall: {int(original['Shortfall'].sum())} of {len(original)}")

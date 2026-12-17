@@ -1,25 +1,25 @@
-Clinic,Month,Month_Number,Season,Ailment,Medication,Patient_Attendance,Medication_Demand,Medication_Supplied,Medication_Dispensed,Closing_Stock
-Central Clinic,January,1,Dry Season,Malaria,Antimalarial Drugs,70,78,72,72,0
-Central Clinic,January,1,Dry Season,Diarrhoeal Disease,ORS,52,43,45,43,2
-Central Clinic,February,2,Dry Season,Malaria,Antimalarial Drugs,54,44,50,44,6
-Central Clinic,February,2,Dry Season,Diarrhoeal Disease,ORS,54,56,61,56,5
-Central Clinic,March,3,Long Rains,Malaria,Antimalarial Drugs,113,92,114,92,22
-Central Clinic,March,3,Long Rains,Diarrhoeal Disease,ORS,117,111,138,111,27
-Central Clinic,April,4,Long Rains,Malaria,Antimalarial Drugs,84,82,70,70,0
-Central Clinic,April,4,Long Rains,Diarrhoeal Disease,ORS,62,49,47,47,0
-Central Clinic,May,5,Long Rains,Malaria,Antimalarial Drugs,65,52,64,52,12
-Central Clinic,May,5,Long Rains,Diarrhoeal Disease,ORS,58,51,55,51,4
-Central Clinic,June,6,Cool Season,Malaria,Antimalarial Drugs,73,69,85,69,16
-Central Clinic,June,6,Cool Season,Diarrhoeal Disease,ORS,62,62,77,62,15
-Embakasi Medical Centre,January,1,Dry Season,Malaria,Antimalarial Drugs,89,77,96,77,19
-Embakasi Medical Centre,January,1,Dry Season,Diarrhoeal Disease,ORS,78,92,99,92,7
-Embakasi Medical Centre,February,2,Dry Season,Malaria,Antimalarial Drugs,66,71,84,71,13
-Embakasi Medical Centre,February,2,Dry Season,Diarrhoeal Disease,ORS,56,63,78,63,15
-Embakasi Medical Centre,March,3,Long Rains,Malaria,Antimalarial Drugs,103,97,119,97,22
-Embakasi Medical Centre,March,3,Long Rains,Diarrhoeal Disease,ORS,74,73,75,73,2
-Embakasi Medical Centre,April,4,Long Rains,Malaria,Antimalarial Drugs,74,68,79,68,11
-Embakasi Medical Centre,April,4,Long Rains,Diarrhoeal Disease,ORS,93,94,99,94,5
-Embakasi Medical Centre,May,5,Long Rains,Malaria,Antimalarial Drugs,107,127,133,127,6
-Embakasi Medical Centre,May,5,Long Rains,Diarrhoeal Disease,ORS,89,94,105,94,11
-Embakasi Medical Centre,June,6,Cool Season,Malaria,Antimalarial Drugs,58,59,69,59,10
-Embakasi Medical Centre,June,6,Cool Season,Diarrhoeal Disease,ORS,85,99,98,98,0
+Clinic,Month,Month_Number,Season,Ailment,Medication,PC1,PC2
+Central Clinic,January,1,Dry Season,Malaria,Antimalarial Drugs,-0.4537635377278636,-0.8093307337266002
+Central Clinic,January,1,Dry Season,Diarrhoeal Disease,ORS,-2.802286193218192,0.0318403144783165
+Central Clinic,February,2,Dry Season,Malaria,Antimalarial Drugs,-2.4851144846244684,0.5532477604196191
+Central Clinic,February,2,Dry Season,Diarrhoeal Disease,ORS,-1.7504398665441885,0.2793192195955143
+Central Clinic,March,3,Long Rains,Malaria,Antimalarial Drugs,2.8551590758115557,1.6578930402943008
+Central Clinic,March,3,Long Rains,Diarrhoeal Disease,ORS,4.449138993562464,2.094279339140207
+Central Clinic,April,4,Long Rains,Malaria,Antimalarial Drugs,-0.1263699968255999,-0.9854780907647044
+Central Clinic,April,4,Long Rains,Diarrhoeal Disease,ORS,-2.36559598124397,-0.4060300579712075
+Central Clinic,May,5,Long Rains,Malaria,Antimalarial Drugs,-1.3970026992252085,1.1860350640189512
+Central Clinic,May,5,Long Rains,Diarrhoeal Disease,ORS,-2.0358430799446725,0.160254001171478
+Central Clinic,June,6,Cool Season,Malaria,Antimalarial Drugs,0.1080562188637493,1.4693524029509868
+Central Clinic,June,6,Cool Season,Diarrhoeal Disease,ORS,-0.6582903109200623,1.514798393178888
+Embakasi Medical Centre,January,1,Dry Season,Malaria,Antimalarial Drugs,1.1590570182717708,1.6411182994031075
+Embakasi Medical Centre,January,1,Dry Season,Diarrhoeal Disease,ORS,1.2697834502914778,-0.0798458048068987
+Embakasi Medical Centre,February,2,Dry Season,Malaria,Antimalarial Drugs,-0.0780307637479105,1.0991354729375244
+Embakasi Medical Centre,February,2,Dry Season,Diarrhoeal Disease,ORS,-0.7327783092302731,1.5602006317457626
+Embakasi Medical Centre,March,3,Long Rains,Malaria,Antimalarial Drugs,2.9493259827817964,1.6957815029170542
+Embakasi Medical Centre,March,3,Long Rains,Diarrhoeal Disease,ORS,-0.3241964674594312,-0.5162321036528046
+Embakasi Medical Centre,April,4,Long Rains,Malaria,Antimalarial Drugs,-0.190378691825634,0.7816629726131725
+Embakasi Medical Centre,April,4,Long Rains,Diarrhoeal Disease,ORS,1.6482182929270963,-0.520184163188374
+Embakasi Medical Centre,May,5,Long Rains,Malaria,Antimalarial Drugs,4.187401709889726,-0.8886976558599122
+Embakasi Medical Centre,May,5,Long Rains,Diarrhoeal Disease,ORS,1.8624223344659616,0.3451218320425636
+Embakasi Medical Centre,June,6,Cool Season,Malaria,Antimalarial Drugs,-1.204365088732125,0.8970588063872014
+Embakasi Medical Centre,June,6,Cool Season,Diarrhoeal Disease,ORS,1.4892401098723052,-1.1905130352278817
