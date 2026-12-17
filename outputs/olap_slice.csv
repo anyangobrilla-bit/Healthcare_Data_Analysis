@@ -1,41 +1,41 @@
-Clinic,Month,Month_Number,Season,Ailment,Medication,Patient_Attendance,Medication_Demand,Medication_Supplied,Medication_Dispensed,Closing_Stock
-Central Clinic,January,1,Dry Season,Malaria,Antimalarial Drugs,70,78,72,72,0
-Central Clinic,January,1,Dry Season,Respiratory Infection,Antibiotics,42,43,39,39,0
-Central Clinic,January,1,Dry Season,Diarrhoeal Disease,ORS,52,43,45,43,2
-Central Clinic,January,1,Dry Season,Typhoid,Typhoid Medication,82,85,96,85,11
-Central Clinic,February,2,Dry Season,Malaria,Antimalarial Drugs,54,44,50,44,6
-Central Clinic,February,2,Dry Season,Respiratory Infection,Antibiotics,62,54,50,50,0
-Central Clinic,February,2,Dry Season,Diarrhoeal Disease,ORS,54,56,61,56,5
-Central Clinic,February,2,Dry Season,Typhoid,Typhoid Medication,74,59,63,59,4
-Westlands Health Centre,January,1,Dry Season,Malaria,Antimalarial Drugs,82,84,104,84,20
-Westlands Health Centre,January,1,Dry Season,Respiratory Infection,Antibiotics,89,90,82,82,0
-Westlands Health Centre,January,1,Dry Season,Diarrhoeal Disease,ORS,48,41,35,35,0
-Westlands Health Centre,January,1,Dry Season,Typhoid,Typhoid Medication,43,47,44,44,0
-Westlands Health Centre,February,2,Dry Season,Malaria,Antimalarial Drugs,56,45,41,41,0
-Westlands Health Centre,February,2,Dry Season,Respiratory Infection,Antibiotics,42,45,53,45,8
-Westlands Health Centre,February,2,Dry Season,Diarrhoeal Disease,ORS,39,45,50,45,5
-Westlands Health Centre,February,2,Dry Season,Typhoid,Typhoid Medication,60,68,75,68,7
-Kasarani Clinic,January,1,Dry Season,Malaria,Antimalarial Drugs,64,58,64,58,6
-Kasarani Clinic,January,1,Dry Season,Respiratory Infection,Antibiotics,86,96,115,96,19
-Kasarani Clinic,January,1,Dry Season,Diarrhoeal Disease,ORS,70,60,64,60,4
-Kasarani Clinic,January,1,Dry Season,Typhoid,Typhoid Medication,68,73,70,70,0
-Kasarani Clinic,February,2,Dry Season,Malaria,Antimalarial Drugs,56,65,64,64,0
-Kasarani Clinic,February,2,Dry Season,Respiratory Infection,Antibiotics,63,64,65,64,1
-Kasarani Clinic,February,2,Dry Season,Diarrhoeal Disease,ORS,79,71,67,67,0
-Kasarani Clinic,February,2,Dry Season,Typhoid,Typhoid Medication,70,69,67,67,0
-Embakasi Medical Centre,January,1,Dry Season,Malaria,Antimalarial Drugs,89,77,96,77,19
-Embakasi Medical Centre,January,1,Dry Season,Respiratory Infection,Antibiotics,81,81,77,77,0
-Embakasi Medical Centre,January,1,Dry Season,Diarrhoeal Disease,ORS,78,92,99,92,7
-Embakasi Medical Centre,January,1,Dry Season,Typhoid,Typhoid Medication,63,66,65,65,0
-Embakasi Medical Centre,February,2,Dry Season,Malaria,Antimalarial Drugs,66,71,84,71,13
-Embakasi Medical Centre,February,2,Dry Season,Respiratory Infection,Antibiotics,53,61,71,61,10
-Embakasi Medical Centre,February,2,Dry Season,Diarrhoeal Disease,ORS,56,63,78,63,15
-Embakasi Medical Centre,February,2,Dry Season,Typhoid,Typhoid Medication,67,77,84,77,7
-Ruiru Health Centre,January,1,Dry Season,Malaria,Antimalarial Drugs,76,90,111,90,21
-Ruiru Health Centre,January,1,Dry Season,Respiratory Infection,Antibiotics,64,53,51,51,0
-Ruiru Health Centre,January,1,Dry Season,Diarrhoeal Disease,ORS,63,71,70,70,0
-Ruiru Health Centre,January,1,Dry Season,Typhoid,Typhoid Medication,51,52,63,52,11
-Ruiru Health Centre,February,2,Dry Season,Malaria,Antimalarial Drugs,87,101,89,89,0
-Ruiru Health Centre,February,2,Dry Season,Respiratory Infection,Antibiotics,80,83,104,83,21
-Ruiru Health Centre,February,2,Dry Season,Diarrhoeal Disease,ORS,36,32,31,31,0
-Ruiru Health Centre,February,2,Dry Season,Typhoid,Typhoid Medication,58,63,71,63,8
+Clinic,Month,Month_Number,Season,Ailment,Medication,PC1,PC2
+Central Clinic,January,1,Dry Season,Malaria,Antimalarial Drugs,-0.4537635377278636,-0.8093307337266002
+Central Clinic,January,1,Dry Season,Respiratory Infection,Antibiotics,-3.3122364982581174,-0.1483742194144283
+Central Clinic,January,1,Dry Season,Diarrhoeal Disease,ORS,-2.802286193218192,0.0318403144783165
+Central Clinic,January,1,Dry Season,Typhoid,Typhoid Medication,1.109663278767908,0.5133260120861324
+Central Clinic,February,2,Dry Season,Malaria,Antimalarial Drugs,-2.4851144846244684,0.5532477604196191
+Central Clinic,February,2,Dry Season,Respiratory Infection,Antibiotics,-2.125194816028866,-0.4621773350887725
+Central Clinic,February,2,Dry Season,Diarrhoeal Disease,ORS,-1.7504398665441885,0.2793192195955143
+Central Clinic,February,2,Dry Season,Typhoid,Typhoid Medication,-1.138604991158213,-0.0817208269707083
+Westlands Health Centre,January,1,Dry Season,Malaria,Antimalarial Drugs,1.5054573393864163,1.7658827663656642
+Westlands Health Centre,January,1,Dry Season,Respiratory Infection,Antibiotics,0.6883726798057164,-1.1244866680214831
+Westlands Health Centre,January,1,Dry Season,Diarrhoeal Disease,ORS,-3.390311762209869,-0.1819162521191999
+Westlands Health Centre,January,1,Dry Season,Typhoid,Typhoid Medication,-2.983395272839449,-0.2034314905942003
+Westlands Health Centre,February,2,Dry Season,Malaria,Antimalarial Drugs,-2.854623526800855,-0.3034292915557848
+Westlands Health Centre,February,2,Dry Season,Respiratory Infection,Antibiotics,-2.59707607874336,0.9312139677795176
+Westlands Health Centre,February,2,Dry Season,Diarrhoeal Disease,ORS,-2.820829824143116,0.5458416527169535
+Westlands Health Centre,February,2,Dry Season,Typhoid,Typhoid Medication,-0.7220204682859571,0.3623945843022306
+Kasarani Clinic,January,1,Dry Season,Malaria,Antimalarial Drugs,-1.3348940379173306,0.3000022683612507
+Kasarani Clinic,January,1,Dry Season,Respiratory Infection,Antibiotics,2.333453337170956,1.4541296794992356
+Kasarani Clinic,January,1,Dry Season,Diarrhoeal Disease,ORS,-1.166432299616294,-0.0552308614249957
+Kasarani Clinic,January,1,Dry Season,Typhoid,Typhoid Medication,-0.6972907972872052,-0.7345339962706191
+Kasarani Clinic,February,2,Dry Season,Malaria,Antimalarial Drugs,-1.4141383153536204,-0.5309093395362484
+Kasarani Clinic,February,2,Dry Season,Respiratory Infection,Antibiotics,-1.2215311397355983,-0.4481169524316808
+Kasarani Clinic,February,2,Dry Season,Diarrhoeal Disease,ORS,-0.6151797411007409,-0.8156195242110416
+Kasarani Clinic,February,2,Dry Season,Typhoid,Typhoid Medication,-0.8690717969118947,-0.7083707599880816
+Embakasi Medical Centre,January,1,Dry Season,Malaria,Antimalarial Drugs,1.1590570182717708,1.6411182994031075
+Embakasi Medical Centre,January,1,Dry Season,Respiratory Infection,Antibiotics,0.0864216612131673,-0.9478776021983166
+Embakasi Medical Centre,January,1,Dry Season,Diarrhoeal Disease,ORS,1.2697834502914778,-0.0798458048068987
+Embakasi Medical Centre,January,1,Dry Season,Typhoid,Typhoid Medication,-1.1853318296249893,-0.6084368756069266
+Embakasi Medical Centre,February,2,Dry Season,Malaria,Antimalarial Drugs,-0.0780307637479105,1.0991354729375244
+Embakasi Medical Centre,February,2,Dry Season,Respiratory Infection,Antibiotics,-1.1900286708700931,0.9216703279468836
+Embakasi Medical Centre,February,2,Dry Season,Diarrhoeal Disease,ORS,-0.7327783092302731,1.5602006317457626
+Embakasi Medical Centre,February,2,Dry Season,Typhoid,Typhoid Medication,0.030738587412097,0.1941904042586618
+Ruiru Health Centre,January,1,Dry Season,Malaria,Antimalarial Drugs,1.809693934180949,1.8925256773142516
+Ruiru Health Centre,January,1,Dry Season,Respiratory Infection,Antibiotics,-2.056959006407129,-0.4702806529788148
+Ruiru Health Centre,January,1,Dry Season,Diarrhoeal Disease,ORS,-0.8578614733941,-0.6651097780899832
+Ruiru Health Centre,January,1,Dry Season,Typhoid,Typhoid Medication,-1.7748817650639694,1.1805074003023162
+Ruiru Health Centre,February,2,Dry Season,Malaria,Antimalarial Drugs,1.1880083916299735,-1.2292035297320625
+Ruiru Health Centre,February,2,Dry Season,Respiratory Infection,Antibiotics,1.4445568151619632,1.9340431947482064
+Ruiru Health Centre,February,2,Dry Season,Diarrhoeal Disease,ORS,-4.042049564998786,0.0322545470635447
+Ruiru Health Centre,February,2,Dry Season,Typhoid,Typhoid Medication,-1.0448972774951215,0.5758933346712182

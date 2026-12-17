@@ -1,0 +1,13 @@
+Ailment,Medication,Season,Avg_Attendance,Avg_Demand,Avg_Supplied,Shortfall_Months,Clinic_Months,Supply_Cover
+Diarrhoeal Disease,ORS,Cool Season,72.4,79.8,85.2,3,5,1.1
+Diarrhoeal Disease,ORS,Dry Season,57.5,57.4,60.0,4,10,1.0
+Diarrhoeal Disease,ORS,Long Rains,90.3,88.8,92.1,4,15,1.0
+Malaria,Antimalarial Drugs,Cool Season,67.8,62.0,64.6,2,5,1.0
+Malaria,Antimalarial Drugs,Dry Season,70.0,71.3,77.5,4,10,1.1
+Malaria,Antimalarial Drugs,Long Rains,88.3,87.8,91.5,5,15,1.0
+Respiratory Infection,Antibiotics,Cool Season,93.8,104.0,101.6,3,5,1.0
+Respiratory Infection,Antibiotics,Dry Season,66.2,67.0,70.7,5,10,1.1
+Respiratory Infection,Antibiotics,Long Rains,67.9,66.5,72.5,5,15,1.1
+Typhoid,Typhoid Medication,Cool Season,80.6,89.2,84.2,5,5,0.9
+Typhoid,Typhoid Medication,Dry Season,63.6,65.9,69.8,4,10,1.1
+Typhoid,Typhoid Medication,Long Rains,80.4,77.3,83.1,6,15,1.1

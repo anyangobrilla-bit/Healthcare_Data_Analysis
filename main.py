@@ -125,6 +125,7 @@ healthcare_df = pd.DataFrame(records)
 
 # 8. Create the data folder if it does not exist
 os.makedirs("data", exist_ok=True)
+os.makedirs("outputs", exist_ok=True)
 
 # 9. Export the dataset to CSV
 healthcare_df.to_csv(
