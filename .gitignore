@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+# simulated identifiable records: generated locally, never committed
+outputs/visits_identifiable_SIMULATED.csv

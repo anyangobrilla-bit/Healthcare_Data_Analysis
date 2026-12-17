@@ -180,3 +180,27 @@ print("4. ailment_distribution.png")
 print("5. pca_scatter_plot.png")
 
 print("\nAll visualisation operations completed!")
+
+
+# ============================================================
+# CHART: AVERAGE PATIENTS PER CLINIC PER MONTH, BY SEASON
+# Seasons differ in length, so averages compare them fairly.
+# ============================================================
+
+season_order = ["Dry Season", "Long Rains", "Cool Season"]
+seasonal_avg = (df.groupby(["Ailment", "Season"])["Patient_Attendance"]
+                .mean().reset_index())
+
+plt.figure(figsize=(10, 5))
+ax = sns.barplot(data=seasonal_avg, x="Ailment", y="Patient_Attendance",
+                 hue="Season", hue_order=season_order,
+                 palette=["#257de0", "#f47230", "#00b894"])
+for container in ax.containers:
+    ax.bar_label(container, fmt="%.0f", fontsize=9)
+plt.title("Average patients per clinic per month, by ailment and season")
+plt.ylabel("Patients per clinic per month")
+plt.xlabel("")
+plt.tight_layout()
+plt.savefig("outputs/figures/seasonal_attendance.png", dpi=200)
+plt.close()
+print("Saved outputs/figures/seasonal_attendance.png")

@@ -189,3 +189,59 @@ print("3. outputs/olap_drilldown.csv")
 print("4. outputs/olap_rollup.csv")
 
 print("\nAll OLAP operations completed successfully!")
+
+
+# ============================================================
+# OLAP ON THE PCA-REDUCED DATASET
+# PC1 = overall patient load (attendance, demand, supply, dispensing)
+# PC2 = surplus stock (closing stock)
+# ============================================================
+
+print("\n========================================")
+print("5. OLAP ON THE REDUCED (PCA) DATASET")
+print("========================================")
+
+reduced = pd.read_csv("outputs/reduced_healthcare_data.csv")
+
+# Roll-up: average patient load and surplus by season and ailment
+pca_cube = reduced.pivot_table(
+    index="Ailment", columns="Season",
+    values=["PC1", "PC2"], aggfunc="mean"
+).round(2)
+
+print("\nAverage PC1 (patient load) and PC2 (surplus) by ailment and season:")
+print(pca_cube)
+
+pca_cube.to_csv("outputs/olap_pca_cube.csv")
+
+
+# ============================================================
+# OPERATION 6: SUPPLY AGAINST SEASONAL DEMAND
+# Seasons have different lengths (Dry 2 months, Long Rains 3,
+# Cool 1), so compare averages per clinic per month, not totals.
+# ============================================================
+
+print("\n========================================")
+print("6. MEDICATION SUPPLY VS SEASONAL AILMENTS")
+print("========================================")
+
+df["Shortfall"] = df["Medication_Supplied"] < df["Medication_Demand"]
+
+seasonal = df.groupby(["Ailment", "Medication", "Season"]).agg(
+    Avg_Attendance=("Patient_Attendance", "mean"),
+    Avg_Demand=("Medication_Demand", "mean"),
+    Avg_Supplied=("Medication_Supplied", "mean"),
+    Shortfall_Months=("Shortfall", "sum"),
+    Clinic_Months=("Shortfall", "count"),
+).reset_index()
+seasonal["Supply_Cover"] = (seasonal["Avg_Supplied"] / seasonal["Avg_Demand"]).round(2)
+seasonal = seasonal.round(1)
+
+print(seasonal.to_string(index=False))
+seasonal.to_csv("outputs/olap_seasonal_supply.csv", index=False)
+
+shortfall_by_season = df.groupby("Season")["Shortfall"].agg(["sum", "count"])
+shortfall_by_season["Share"] = (shortfall_by_season["sum"]
+                                / shortfall_by_season["count"]).round(2)
+print("\nClinic-ailment months where supply was below demand:")
+print(shortfall_by_season)
